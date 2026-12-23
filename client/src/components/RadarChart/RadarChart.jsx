@@ -249,9 +249,7 @@ function RadarChart({ rows = [], referenceRows, emptyMessage }) {
       </div>
 
       <p className="radar-chart-note">
-        La figura muestra perfiles relativos (escala 0–100), no una nota de
-        desempeño: montos y cantidades se escalan con el máximo del grupo;
-        el cierre OF utiliza su porcentaje real.
+        
       </p>
 
       {comparisons.length > 0 && (
