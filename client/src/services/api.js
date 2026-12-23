@@ -1,5 +1,5 @@
-const API_URL =
-  import.meta.env.VITE_API_URL || "/api";
+export const isDemo = import.meta.env.MODE === "demo";
+const API_URL = isDemo ? "/demo/api" : import.meta.env.VITE_API_URL || "/api";
 
 function buildQuery(filters = {}) {
   const params = new URLSearchParams();
@@ -27,7 +27,7 @@ async function apiFetch(
 ) {
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
-    credentials: "include",
+    credentials: isDemo ? "omit" : "include",
   });
 
   if (response.status === 401 && redirectOnUnauthorized) {

@@ -102,7 +102,7 @@ async function start() {
         console.log(
           `Micapp web disponible en http://localhost:${PORT} (build de client/dist)`
         );
-      } else {
+      } else if (!process.env.MICAPP_WITH_DEMO) {
         console.log(
           "Frontend compilado no encontrado. Para modo demo ejecuta: cd client && npm run build"
         );

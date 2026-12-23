@@ -1,3 +1,5 @@
+import { isDemo } from "../../services/api";
+
 function AppLogo({ compact = false }) {
   return (
     <div className={`app-logo ${compact ? "compact" : ""}`}>
@@ -18,7 +20,7 @@ function AppLogo({ compact = false }) {
       {!compact && (
         <div className="app-logo-text">
           <strong>Micapp</strong>
-          <span>Marcela Icaza</span>
+          <span>{isDemo ? "Invitado" : "Marcela Icaza"}</span>
         </div>
       )}
     </div>

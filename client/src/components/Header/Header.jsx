@@ -3,7 +3,7 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { LogOut } from "lucide-react";
 
 import FilterBar from "../FilterBar/FilterBar";
-import { getAnalyticsFilters, logoutSession } from "../../services/api";
+import { getAnalyticsFilters, isDemo, logoutSession } from "../../services/api";
 
 function filtersForPath(pathname) {
   if (pathname === "/") return ["periodo", "tienda"];
@@ -90,6 +90,9 @@ function Header() {
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set("desde", from);
     nextParams.set("hasta", maxAvailable);
+    if (isDemo && !searchParams.has("tienda") && filterData.tiendas?.includes("Antofagasta")) {
+      nextParams.set("tienda", "Antofagasta");
+    }
 
     dashboardDefaultApplied.current = true;
     setSearchParams(nextParams, { replace: true });
@@ -208,8 +211,8 @@ function Header() {
   return (
     <header className="topbar">
       <div className="topbar-heading">
-        <h1>Store Manager</h1>
-        <p>Version 1.0 - Prueba</p>
+        <h1>{isDemo ? "Micapp · Modo de prueba" : "Store Manager"}</h1>
+        <p>{isDemo ? document.documentElement.dataset.sample : "Version 1.0 - Prueba"}</p>
       </div>
 
       <div className="topbar-actions">
@@ -224,7 +227,7 @@ function Header() {
           />
         )}
 
-        <button
+        {!isDemo && <button
           type="button"
           className="logout-button"
           onClick={handleLogout}
@@ -233,7 +236,7 @@ function Header() {
         >
           <LogOut size={16} strokeWidth={1.9} />
           <span>Cerrar sesión</span>
-        </button>
+        </button>}
       </div>
     </header>
   );

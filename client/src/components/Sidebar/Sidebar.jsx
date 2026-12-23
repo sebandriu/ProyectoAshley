@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useSearchParams } from "react-router-dom";
 import {
   LayoutDashboard,
   FileText,
@@ -7,6 +7,7 @@ import {
   Users,
   Upload,
 } from "lucide-react";
+import { isDemo } from "../../services/api";
 import AppLogo from "../AppLogo/AppLogo";
 
 const items = [
@@ -40,29 +41,34 @@ const items = [
     mobileLabel: "Tiendas",
     icon: Users,
   },
-  {
+  ...(isDemo ? [] : [{
     to: "/importacion",
     label: "Importación",
     mobileLabel: "Importar",
     icon: Upload,
-  },
+  }]),
 ];
 
 function Sidebar() {
+  const [params] = useSearchParams();
+  const shared = new URLSearchParams();
+  for (const key of ["desde", "hasta", "tienda"]) {
+    if (params.get(key)) shared.set(key, params.get(key));
+  }
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
         <AppLogo />
       </div>
 
-      <nav className="sidebar-menu" aria-label="Navegación principal">
+      <nav className="sidebar-menu" style={isDemo ? { gridTemplateColumns: "repeat(5, minmax(50px, 1fr))" } : undefined} aria-label="Navegación principal">
         {items.map((item) => {
           const Icon = item.icon;
 
           return (
             <NavLink
               key={item.to}
-              to={item.to}
+              to={isDemo ? { pathname: item.to, search: shared.toString() } : item.to}
               end={item.to === "/"}
               aria-label={item.label}
               title={item.label}

@@ -15,11 +15,31 @@ import Productos from "./views/Productos/Productos";
 import TiendasVendedores from "./views/TiendasVendedores/TiendasVendedores";
 import Ventas from "./views/Ventas/Ventas";
 
-import { getCurrentSession } from "./services/api";
+import { getCurrentSession, isDemo } from "./services/api";
 
 import "./App.css";
 
+const reports = (
+  <>
+    <Route path="/" element={<Dashboard />} />
+    <Route path="/cotizaciones" element={<Cotizaciones />} />
+    <Route path="/ventas" element={<Ventas />} />
+    <Route path="/productos" element={<Productos />} />
+    <Route path="/tiendas" element={<TiendasVendedores />} />
+  </>
+);
+
 function App() {
+  if (!isDemo) return <PrivateApp />;
+  return (
+    <Routes>
+      <Route element={<MainLayout />}>{reports}</Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+function PrivateApp() {
   const [authStatus, setAuthStatus] = useState("checking");
   const [user, setUser] = useState(null);
 
@@ -103,11 +123,7 @@ function App() {
           )
         }
       >
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/cotizaciones" element={<Cotizaciones />} />
-        <Route path="/ventas" element={<Ventas />} />
-        <Route path="/productos" element={<Productos />} />
-        <Route path="/tiendas" element={<TiendasVendedores />} />
+        {reports}
         <Route path="/importacion" element={<Importacion />} />
       </Route>
 

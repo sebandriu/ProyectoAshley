@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/app.js",
+    "dev:demo": "node scripts/demo/start.js",
+    "test:demo": "node --test scripts/demo/demo.test.js",
     "start": "node src/app.js",
     "auth:create-user": "node scripts/createAdmin.js"
   },
